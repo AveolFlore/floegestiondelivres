@@ -1,29 +1,32 @@
 <script setup>
-  const emits =defineEmits(['toggle-read', 'delete-book'])
+import { ref } from 'vue'
+
+const emits = defineEmits(['toggle-read', 'delete-book'])
+// const isRead = ref(true)
 defineProps({
   book: Object,
   index: Number
 })
 
 function readToggle(id) {
-  emits('toggle-read',id)
+  emits('toggle-read', id)
 }
 
 function deleteToggle(id) {
-  emits('delete-book',id)
+  emits('delete-book', id)
 }
 </script>
 <template>
-   <li>
+  <li>
     <strong>{{ index + 1 }}.</strong>
-    {{ book.title }} — {{ book.author }}
+    <p :class="[book.isRead ? 'read' : '']">{{ book.title }} — {{ book.author }}</p>
 
-    <span class="badge">
+    <span class="badge" :class="{ read: isRead }">
       {{ book.isRead ? 'Lu' : 'À lire' }}
     </span>
 
     <button @click="readToggle(book.id)">
-      📖
+      📖{{ book.isRead ? 'Marquer non lu' : 'marquer lu' }}
     </button>
 
     <button @click="deleteToggle(book.id)">
@@ -38,10 +41,14 @@ function deleteToggle(id) {
 }
 
 li {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
   padding: 10px;
   margin: 5px 0;
   background: #f8f9fa;
 }
+
 .badge {
   margin-left: 10px;
   font-size: 12px;

@@ -5,6 +5,8 @@ import Setting from "./views/Setting.vue";
 import Reports from "./views/Reports.vue";
 import Orders from "./views/Orders.vue";
 import BookComponent from "./views/BookComponent.vue";
+import FormUsers from "./views/FormUsers.vue";
+import Users from "./views/Users.vue";
 
 
 
@@ -25,6 +27,15 @@ function open(e) {
   view.value = e;
 }
 const view = ref("");
+const users = ref([])
+const goToList = (user) => {
+  console.log(user);
+  
+  users.value.push(user)
+  
+  view.value = 'Users'
+}
+console.log(users.value);
 </script>
  
 <template>
@@ -42,8 +53,11 @@ const view = ref("");
       <Reports v-if="view == 'Rapports'" />
       <Orders v-if="view == 'Orders'" />
       <Setting v-if="view == 'Settings'" />
+      <FormUsers v-if="view == 'FormUser'"  @added="goToList" />
+      <Users v-if="view == 'Users'"  :users="users" />
       <BookComponent 
       v-if="view =='Books'"/>
+
     </div>
   </div>
 </template>
